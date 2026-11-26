@@ -110,6 +110,10 @@
         </div>
 
 
+        <%= button_to "Excluir aluno", aluno_path(@aluno), method: :delete,
+            data: { turbo_confirm: "Excluir #{@aluno.nome}? As presenças e os vínculos deste aluno também serão removidos." },
+            class: "basic-button basic-danger" %>
+
         <!-- AÇÕES -->
         <div class="flex items-center gap-2 shrink-0">
 

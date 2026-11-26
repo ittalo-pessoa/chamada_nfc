@@ -154,3 +154,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .app-main :is(.px-6, .px-8) { padding-left: 16px; padding-right: 16px; }
   .app-main .basic-stats { gap: 12px; }
 }
+
+.report-chart > p { font-size: 14px; }
+.report-row { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(100px, 2fr) auto; align-items: center; gap: 6px 16px; padding: 14px 0; border-top: 1px solid #e2e8f0; }
+.report-row span, .report-row small { color: #52627a; }
+.report-row small { grid-column: 1 / -1; }
+.report-bar-track { height: 12px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
+.report-bar { height: 100%; background: #2563eb; border-radius: 8px; }
+@container page (max-width: 600px) { .report-row { grid-template-columns: 1fr auto; } .report-row > div:first-child, .report-row small { grid-column: 1 / -1; } }
