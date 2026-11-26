@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   # ============================================================
 
   resources :turmas do
+    get :exportar, on: :member
     resources :alunos, only: [
       :new,
       :create

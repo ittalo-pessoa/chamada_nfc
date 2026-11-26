@@ -103,6 +103,10 @@
     <!-- BOTÕES -->
     <div class="flex flex-col sm:flex-row gap-3">
 
+      <%= link_to "Exportar para Excel (CSV)", exportar_turma_path(@turma),
+          data: { turbo: false },
+          class: "inline-flex items-center justify-center gap-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-5 py-3 rounded-xl font-semibold transition" %>
+
       <%= link_to edit_turma_path(@turma),
           class: "inline-flex items-center justify-center gap-2
                   bg-white border border-slate-300
@@ -536,6 +540,16 @@
                                  l8.932-8.931z" />
                       </svg>
 
+                    <% end %>
+
+                    <%= button_to aluno_path(aluno), method: :delete,
+                        title: "Excluir aluno",
+                        aria: { label: "Excluir #{aluno.nome}" },
+                        data: { turbo_confirm: "Excluir #{aluno.nome}? As presenças e os vínculos deste aluno também serão removidos." },
+                        class: "inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-red-600 hover:border-red-200 hover:bg-red-50 transition" do %>
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12m-10 0V5a1 1 0 011-1h6a1 1 0 011 1v2m-9 0 1 12a2 2 0 002 2h4a2 2 0 002-2l1-12M10 11v6m4-6v6" />
+                      </svg>
                     <% end %>
 
                   </div>
